@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1-bo'lim nazorat testi</title>
+  <link rel="stylesheet" href="../uslub.css">
+</head>
+<body>
+
+  <div class="kitob-sahifa">
+    <div class="sahifa-boshi">
+      <a href="../index.html" style="text-decoration:none; color:#2563eb; font-weight:bold;">← Kitobga qaytish</a>
+      <span>O'tish bali: 25 / 30</span>
+    </div>
+
+    <h1>1-bo'lim yakuniy nazorat testi</h1>
+    <div id="test-oynasi"></div>
+
+    <button onclick="natijaniTekshir()" style="background:#2563eb; color:white; border:none; padding:12px 24px; border-radius:8px; font-size:16px; cursor:pointer; margin-top:20px;">
+      Testni yakunlash
+    </button>
+
+    <div id="natija-xabari" style="margin-top:20px; padding:15px; border-radius:8px; display:none;"></div>
+  </div>
+
+  <script>
+    const savollar = [
+      {
+        savol: "1. [1-savol matnini shu yerga yozing]",
+        variantlar: ["A variant", "B variant", "C variant", "D variant"],
+        togri: 0
+      },
+      {
+        savol: "2. [2-savol matnini shu yerga yozing]",
+        variantlar: ["A variant", "B variant", "C variant", "D variant"],
+        togri: 1
+      }
+    ];
+
+    const testOynasi = document.getElementById("test-oynasi");
+    savollar.forEach((item, indeks) => {
+      let html = <div class="misol-bandi" style="margin-bottom:12px;">
+        <p><strong>${item.savol}</strong></p>;
+      item.variantlar.forEach((varMatn, vIndeks) => {
+        html += <label style="display:block; margin:5px 0; cursor:pointer;">
+          <input type="radio" name="savol_${indeks}" value="${vIndeks}"> ${varMatn}
+        </label>;
+      });
+      html += </div>;
+      testOynasi.innerHTML += html;
+    });
+
+    function natijaniTekshir() {
+      let ball = 0;
+      savollar.forEach((item, indeks) => {
+        const tanlangan = document.querySelector(input[name="savol_${indeks}"]:checked);
+        if (tanlangan && Number(tanlangan.value) === item.togri) {
+          ball++;
+        }
+      });
+
+      const xabar = document.getElementById("natija-xabari");
+      xabar.style.display = "block";
+    if (ball >= 25) {
+  xabar.style.background = "#ecfdf5";
+  xabar.style.border = "2px solid #10b981";
+  xabar.innerHTML = <h3>🎉 Tabriklaymiz! Siz ${ball} / 30 ball to'pladingiz.</h3>
+  <p>Bo'limni muvaffaqiyatli topshirdingiz. Asosiy guruh bilan 2-bo'limga o'tishingiz mumkin.</p>;
+} else {
+  xabar.style.background = "#fef2f2";
+  xabar.style.border = "2px solid #ef4444";
+  xabar.innerHTML = `<h3>⚠️ Qayta tayyorlov (Siz ${ball} / 30 ball to'pladingiz)</h3>
+  <p>O'tish bali kamida <strong>25 ball</strong>. Siz ushbu bo'limni mustahkamlash uchun qayta tayyorlanishingiz kerak.</p>`;
+}
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matematikadan zamonaviy kasbgacha</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .kitob-konteyner {
+      width: 100%;
+      max-width: 480px;
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      color: #ffffff;
+    }
+    .muqova-rasm {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .pastki-panel {
+      padding: 25px;
+      background: #1e293b;
+    }
+    .tavsif {
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .boshlash-tugma {
+      display: block;
+      width: 100%;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .boshlash-tugma:hover {
+      background: #1d4ed8;
+    }
+    .muallif-qismi {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .kitob-konteyner { box-shadow: none; border: none; max-width: 100%; }
+      .pastki-panel { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="kitob-konteyner">
+  <img src="rasmlar/muqova.jpg" alt="Matematikadan zamonaviy kasbgacha" class="muqova-rasm">
+
+  <div class="pastki-panel">
+    <p class="tavsif">
+      Mustaqil misollar, QR-kodli yechimlar va bilimingizni sinovchi interaktiv testlar to‘plami.
+    </p>
+
+    <a href="mavzular/1-bolim-kirish.html" class="boshlash-tugma">Kitobni o‘qishni boshlash (1-Bo‘lim) ➔</a>
+
+    <div class="muallif-qismi">
+      <span>Axborot tizimlari va texnologiyalari</span>
+      <span>2026-yil</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
