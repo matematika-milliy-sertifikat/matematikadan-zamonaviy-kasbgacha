@@ -1,13 +1,19 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <title>1-dars: Natural sonlar</title>
-  <link rel="stylesheet" href="https://jsdelivr.net">
-  <script defer src="https://jsdelivr.net"></script>
-  <script defer src="https://jsdelivr.net"
-    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
-  <link rel="stylesheet" href="../uslub.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-dars: Natural sonlar</title>
+    <link rel="stylesheet" href="../uslub.css">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
 
@@ -38,8 +44,6 @@
       <h3>✍️ Mustaqil ishlash uchun misol va masalalar</h3>
       
       <div class="misollar-ustunlari">
-        
-
         <div class="misol-item"><strong>1.</strong> Hisoblang: $12 : 6 \cdot 3 + 2 \cdot 4 - 2$</div>
             <div class="misol-item"><strong>2.</strong> Qulay usulda hisoblang: $18 \cdot 36 - 16 \cdot 36 + 24 \cdot 27 - 25 \cdot 24$</div>
             <div class="misol-item"><strong>3.</strong> $1$ dan $100$ gacha bo‘lgan natural sonlar yozuvida $7$ raqami necha marta qatnashgan?</div>
