@@ -1,0 +1,155 @@
+/* Umumiy sahifa sozlamalari */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+/* Kitobning A4 o'lchamdagi oq sahifasi */
+.kitob-sahifa {
+  max-width: 820px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 40px 45px;
+  border-radius: 12px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.07);
+}
+
+/* PDF qilish tugmasi */
+.chop-etish-tugmasi {
+  display: block;
+  margin: 0 auto 20px auto;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.chop-etish-tugmasi:hover {
+  background: #1d4ed8;
+}
+
+/* Dars va bo'lim sarlavhasi */
+.dars-sarlavha, .sahifa-boshi {
+  border-bottom: 2px solid #2563eb;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.dars-sarlavha span, .sahifa-boshi span {
+  color: #2563eb;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.dars-sarlavha h1, .sahifa-boshi h1 {
+  margin: 8px 0 0 0;
+  font-size: 24px;
+  color: #0f172a;
+}
+
+/* Kerakli bilimlar va yechim qutilari */
+.kerakli-bilimlar, .nazariya-quti, .natariya-quti {
+  background: #f8fafc;
+  border-left: 4px solid #2563eb;
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 22px;
+}
+
+.kerakli-bilimlar h3, .nazariya-quti h3 {
+  margin-top: 0;
+  color: #1e3a8a;
+  font-size: 17px;
+}
+
+.kerakli-bilimlar ul {
+  margin: 10px 0 0 0;
+  padding-left: 20px;
+}
+
+.kerakli-bilimlar li {
+  margin-bottom: 8px;
+}
+
+/* Misollar bo'limi (2 ustunli kitob ko'rinishi) */
+.misollar-bolimi h3 {
+  color: #0f172a;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+}
+
+.misollar-ustunlari {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 30px;
+}
+
+.misol-bandi {
+  font-size: 15px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+/* Pastki QR-kod bloki */
+.qr-quti {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 35px;
+  padding: 16px 20px;
+  background: #eff6ff;
+  border: 1px dashed #3b82f6;
+  border-radius: 10px;
+}
+
+.qr-quti img {
+  width: 90px;
+  height: 90px;
+  border-radius: 6px;
+}
+
+/* Telefon ekraniga moslashuvchanlik */
+@media (max-width: 650px) {
+  .kitob-sahifa {
+    padding: 20px;
+  }
+  .misollar-ustunlari {
+    grid-template-columns: 1fr;
+  }
+  .qr-quti {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Chop etish va PDF qilish rejimi */
+@media print {
+  body {
+    background: #ffffff;
+    padding: 0;
+  }
+  .kitob-sahifa {
+    box-shadow: none;
+    padding: 0;
+    max-width: 100%;
+  }
+  .chop-etish-tugmasi {
+    display: none;
+  }
+}

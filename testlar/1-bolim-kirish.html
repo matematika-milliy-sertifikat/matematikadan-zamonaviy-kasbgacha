@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-bo'lim yakuniy testi</title>
+<link rel="stylesheet" href="../uslub.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['$', '$']] } };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="test-konteyner">
+<form id="testShakli">
+        <div id="savollarJoyi"></div>
+        <button type="button" class="tekshirish-tugma" onclick="testniTekshirish()">✅ Testni yakunlash va natijani ko'rish</button>
+    </form>
+
+    <div id="natijaQuti" class="natija-quti"></div>
+</div>
+
+<script>
+    // savol: Savol matni
+    // variantlar: 4 ta javob varianti
+    // togriJavob: to'g'ri javobning tartib raqami (0 = A, 1 = B, 2 = C, 3 = D)
+    const savollar = [
+        // 1-mavzu: Natural sonlar va amallar
+        { savol: "1. Hisoblang: $18 : 6 \\cdot 4 + 3 \\cdot 5 - 7$", variantlar: ["20", "12", "22", "18"], togriJavob: 0 },
+        { savol: "2. Qulay usulda hisoblang: $24 \\cdot 45 - 19 \\cdot 45 + 32 \\cdot 18 - 27 \\cdot 18$", variantlar: ["315", "225", "405", "360"], togriJavob: 0 },
+        { savol: "3. $3, 0, 7$ raqamlaridan raqamlari takrorlanmaydigan nechta uch xonali son tuzish mumkin?", variantlar: ["4", "6", "5", "3"], togriJavob: 0 },
+        { savol: "4. $8$ ga karrali ikki xonali natural sonlar nechta?", variantlar: ["11", "12", "10", "13"], togriJavob: 0 },
+        { savol: "5. $21$ dan $65$ gacha bo'lgan barcha natural sonlarning yig'indisini toping.", variantlar: ["1892", "1935", "1845", "1980"], togriJavob: 1 },
+
+        // 2-mavzu: Bo'linish belgilari
+        { savol: "6. $n$ raqamining qanday qiymatlarida $\\overline{6432n}$ soni $6$ ga qoldiqsiz bo'linadi?", variantlar: ["0 va 6", "2 va 8", "3 va 9", "0, 3, 6, 9"], togriJavob: 0 },
+        { savol: "7. $x$ raqamining qanday eng katta qiymatida $(235 + \\overline{4x1})$ soni $3$ ga qoldiqsiz bo'linadi?", variantlar: ["8", "9", "7", "6"], togriJavob: 1 },
+        { savol: "8. $743$ ga qanday eng kichik musbat sonni qo'shganda, yig'indi $6$ ga qoldiqsiz bo'linadi?", variantlar: ["1", "3", "5", "4"], togriJavob: 0 },
+        { savol: "9. $648$ sonining o'ng tomoniga qanday raqam yozilsa, hosil bo'lgan son $36$ ga qoldiqsiz bo'linadi?", variantlar: ["0", "4", "8", "6"], togriJavob: 0 },
+        { savol: "10. $2, 5, 6$ va $8$ raqamlaridan ularni takrorlamasdan mumkin bo'lgan barcha $4$ xonali sonlar tuzilgan. Bu sonlar ichida nechtasi $4$ ga qoldiqsiz bo'linadi?", variantlar: ["8", "6", "10", "12"], togriJavob: 0 },
+        { savol: "11. $\\overline{53a4b}$ besh xonali soni $45$ ga qoldiqsiz bo'linishi uchun $a + b$ yig'indining eng katta qiymati nechaga teng bo'ladi?", variantlar: ["11", "15", "6", "14"], togriJavob: 2 },
+
+        // 3-mavzu: Qoldiqli bo'lish
+        { savol: "12. $425$ ni qanday songa bo'lganda bo'linma $18$ va qoldiq $11$ bo'ladi?", variantlar: ["23", "22", "24", "21"], togriJavob: 0 },
+        { savol: "13. $n$ sonini $8$ ga bo'lganda qoldiq $5$ ga, $m$ sonini $8$ ga bo'lganda qoldiq $7$ ga teng. $m \\cdot n$ ko'paytmani $8$ ga bo'lganda qoldiq nechaga teng bo'ladi?", variantlar: ["3", "5", "4", "6"], togriJavob: 0 },
+        { savol: "14. $6666^{87}$ ni $5$ ga bo'lganda necha qoldiq qoladi?", variantlar: ["1", "2", "3", "4"], togriJavob: 0 },
+        { savol: "15. $95$ ni bo'lganda qoldiq $11$ qoladigan barcha natural sonlar yig'indisini toping.", variantlar: ["201", "189", "180", "215"], togriJavob: 0 },
+        { savol: "16. Sonni $6$, $8$ va $15$ ga bo'lganda doimo $5$ qoldiq qolmoqda. Yuqoridagi shartni qanoatlantiruvchi eng kichik natural son nechaga teng?", variantlar: ["125", "115", "245", "65"], togriJavob: 0 },
+        { savol: "17. $150$ dan kichik natural sonlar ichida $11$ ga bo'lganda $4$ qoldiq beradigan nechta son bor?", variantlar: ["13", "14", "12", "15"], togriJavob: 1 },
+
+        // 4-mavzu: EKUB va EKUK. Natural bo'luvchilar
+        { savol: "18. $540$ va $216$ ning umumiy bo'luvchilari nechta?", variantlar: ["16", "12", "18", "14"], togriJavob: 1 },
+        { savol: "19. $28$ va $42$ sonlarining eng kichik umumiy karralisi bilan eng katta umumiy bo'luvchisining yig'indisini toping.", variantlar: ["98", "84", "112", "70"], togriJavob},
+       { savol: "20. $36$, $24$ va $48$ sonlari eng kichik umumiy karralisining eng katta umumiy bo'luvchisiga nisbatini toping.", variantlar: ["12", "24", "18", "6"], togriJavob: 0 },
+        { savol: "21. $11^3 + 22^3 + 33^3$ sonining nechta natural bo'luvchisi mavjud?", variantlar: ["36", "24", "30", "48"], togriJavob: 0 },
+        { savol: "22. Ikki natural o'zaro tub sonning yig'indisi $28$ ga teng. Bu sonlar EKUKining eng katta qiymati nechaga teng bo'la oladi?", variantlar: ["195", "187", "171", "192"], togriJavob: 0 },
+        { savol: "23. $36000\\dots0$ sonining natural bo'luvchilari soni $405$ ta bo'lsa, berilgan son necha xonali?", variantlar: ["12", "10", "11", "13"], togriJavob: 0 },
+        { savol: "24. $\\text{EKUB}(a; b) = 8$ va $\\text{EKUK}(a; b) = 120$ bo'lsa, $a \\cdot b$ ko'paytmani toping.", variantlar: ["960", "480", "128", "640"], togriJavob: 0 },
+
+        // 5-mavzu: Oxirgi raqam va nollar soni
+        { savol: "25. $7^{83}$ ning oxirgi raqamini toping.", variantlar: ["3", "7", "9", "1"], togriJavob: 0 },
+        { savol: "26. $2^{4126} + 9^{517} + 3^{633}$ yig'indining oxirgi raqamini toping.", variantlar: ["6", "4", "8", "2"], togriJavob: 0 },
+        { savol: "27. $57^{57} - 23^{23}$ ayirmani $10$ ga bo'lganda hosil bo'ladigan qoldiqni toping.", variantlar: ["0", "4", "6", "3"], togriJavob: 0 },
+        { savol: "28. $15$ dan $84$ gacha bo'lgan natural sonlar ko'paytmasi nechta nol bilan tugaydi?", variantlar: ["17", "16", "18", "19"], togriJavob: 0 },
+        { savol: "29. $12! + 8!$ soni nechta nol bilan tugaydi?", variantlar: ["1", "2", "3", "4"], togriJavob: 0 },
+        { savol: "30. $45 \\cdot 16 \\cdot 125 \\cdot 25 \\cdot 4$ ko'paytma nechta nol bilan tugaydi?", variantlar: ["6", "5", "7", "4"], togriJavob: 0 }
+    ];
+
+    const savollarJoyi = document.getElementById("savollarJoyi");
+
+    savollar.forEach((malumot, indeks) => {
+        let sahifaKodi = `<div class="test-savol">
+            <p>${malumot.savol}</p>
+            <div class="variantlar">`;
+        malumot.variantlar.forEach((variantMatni, variantIndeksi) => {
+            sahifaKodi += `<label>
+                <input type="radio" name="savol${indeks}" value="${variantIndeksi}"> ${variantMatni}
+            </label>`;
+        });
+        sahifaKodi += `</div></div>`;
+        savollarJoyi.innerHTML += sahifaKodi;
+    });
+
+    function testniTekshirish() {
+        let ball = 0;
+        savollar.forEach((malumot, indeks) => {
+            const tanlangan = document.querySelector(`input[name="savol${indeks}"]:checked`);
+            if (tanlangan && parseInt(tanlangan.value) === malumot.togriJavob) {
+                ball++;
+            }
+        });
+
+        const natijaQuti = document.getElementById("natijaQuti");
+        natijaQuti.style.display = "block";
+
+        if (ball >= 25) {
+            natijaQuti.className = "natija-quti muvaffaqiyat";
+            natijaQuti.innerHTML = 
+                `<h3>🎉 Tabriklaymiz, keyingi bo'limga muvaffaqiyatli o'tdingiz!</h3>
+                <p>To'plagan balingiz: <strong>${ball} / 30</strong></p>
+                <br>
+                <a href="../mavzular/2-bolim-kirish.html" class="boshlash-tugma">Keyingi bo'limga o'tish ➡️</a>`
+            ;
+            } else {
+    natijaQuti.className = "natija-quti qayta-tayyorlov";
+    natijaQuti.innerHTML = `
+        <h3>⚠️ Keyingi bo'limga o'tish uchun qayta tayyorlovga qoldingiz!</h3>
+        <p>To'plagan ballingiz: <strong>${ball} / 30</strong> (o'tish bali: kamida <strong>25 ball</strong>).</p>
+        <br>
+        <button type="button" onclick="location.reload()">Qayta topshirish</button>
+    `;
+}}

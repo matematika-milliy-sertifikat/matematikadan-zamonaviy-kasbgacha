@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-dars: oxirgi raqam</title>
+    <link rel="stylesheet" href="../uslub.css">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+  <button class="chop-etish-tugmasi" onclick="window.print()">🖨️ Kitobni PDF qilish</button>
+
+  <div class="kitob-sahifa">
+    <!-- Dars sarlavhasi -->
+    <div class="dars-sarlavha">
+      <span>1-BO'LIM • NATURAL VA BUTUN SONLAR</span>
+      <h1>5-dars: oxirgi raqam</h1>
+    </div>
+
+    <!-- Kerakli bilimlar bloki -->
+    <div class="kerakli-bilimlar">
+    <h3>Kerakli bilimlar</h3>
+    <p>Katta darajali sonlar va ko'paytmalarning oxirgi raqamini topishda quyidagi <strong>asosiy qoida va qonuniyatlardan</strong> foydalaniladi:</p>
+    <ul>
+        <li><strong>Asosiy tamoyil:</strong> Yig'indi, ayirma yoki ko'paytmaning oxirgi raqami faqat qatnashayotgan sonlarning <strong>oxirgi raqamlariga</strong> bog'liq.</li>
+        
+        <li><strong>Oxirgi raqami o'zgarmaydigan sonlar ($0, 1, 5, 6$):</strong> Oxirgi raqami $0, 1, 5$ yoki $6$ bo'lgan natural sonning istalgan natural darajasi mos ravishda $0, 1, 5$ yoki $6$ raqami bilan tugaydi.</li>
+        
+        <li><strong>Takrorlanish davri $2$ ga teng raqamlar ($4$ va $9$):</strong>
+            <br>— Oxiri $4$ bilan tugaydigan sonning <strong>toq</strong> darajasi $4$, <strong>juft</strong> darajasi $6$ bilan tugaydi.
+            <br>— Oxiri $9$ bilan tugaydigan sonning <strong>toq</strong> darajasi $9$, <strong>juft</strong> darajasi $1$ bilan tugaydi.
+        </li>
+        
+        <li><strong>Takrorlanish davri $4$ ga teng raqamlar ($2, 3, 7, 8$):</strong> Bu raqamlar bilan tugaydigan sonlar darajalarining oxirgi raqami har $4$ qadamda takrorlanadi:
+            <br>— $2^n$ ning oxirgi raqami: $2, 4, 8, 6$
+            <br>— $3^n$ ning oxirgi raqami: $3, 9, 7, 1$
+            <br>— $7^n$ ning oxirgi raqami: $7, 9, 3, 1$
+            <br>— $8^n$ ning oxirgi raqami: $8, 4, 2, 6$
+        </li>
+        
+        <li><strong>Daraja ko'rsatkichini $4$ ga bo'lish qoidasi:</strong> Oxirgi raqami $2, 3, 7, 8$ bo'lgan sonning $n$-darajasini topish uchun $n$ ni $4$ ga bo'lib, qoldiq $r$ topiladi:
+            <br>— Agar qoldiq $r = 1, 2, 3$ bo'lsa, asosning oxirgi raqami $r$-darajaga ko'tariladi.
+            <br>— Agar $n$ soni $4$ ga qoldiqsiz bo'linsa ($r = 0$), asosning oxirgi raqami $4$-darajaga ko'tariladi.
+        </li>
+        
+        <li><strong>Faktorial ($n!$) oxirgi raqami:</strong> $n \ge 5$ bo'lgan barcha natural sonlar uchun $n! = 1 \cdot 2 \cdot 3 \cdots n$ ko'paytma tarkibida $2$ va $5$ ishtirok etgani sababli $n!$ har doim <strong>$0$ raqami</strong> bilan tugaydi ($5! = 120$, $6! = 720$, $\dots$).</li>
+    </ul>
+</div>
+
+    <!-- 30+ Misol va masalalar -->
+    <div class="misollar-bolimi">
+      <h3>✍️ Mustaqil ishlash uchun misol va masalalar</h3>
+      
+     <div class="misollar-ustunlari">
+        <div class="misol-item"><strong>1.</strong> $8^{99}$ ning oxirgi raqamini toping.</div>
+        <div class="misol-item"><strong>2.</strong> $17 \cdot 28 \cdot 41 \cdot 35 - 24 \cdot 12 \cdot 87$ ayirma qanday raqam bilan tugaydi?</div>
+        <div class="misol-item"><strong>3.</strong> $2^{3215} + 9^{326} + 7^{425}$ yig'indining oxirgi raqamini toping.</div>
+        <div class="misol-item"><strong>4.</strong> $25$ dan kichik barcha $2$ xonali sonlar yig'indisi qanday raqam bilan tugaydi?</div>
+        <div class="misol-item"><strong>5.</strong> $1$ dan $66$ gacha bo'lgan juft sonlarning ko'paytmasidan, $1$ dan $66$ gacha bo'lgan toq sonlar ko'paytmasining ayirmasi qanday raqam bilan tugaydi?</div>
+        <div class="misol-item"><strong>6.</strong> Birlar xonasidagi raqam $8$ bo'lgan $27$ ta sonning ko'paytmasi qanday raqam bilan tugaydi?</div>
+        <div class="misol-item"><strong>7.</strong> $3^{4231} + 4^{723} + 8^{321}$ yig'indining oxirgi raqamini toping.</div>
+        <div class="misol-item"><strong>8.</strong> $222^{127} + 334^{234} + 446^{159}$ yig'indining oxirgi raqamini toping.</div>
+        <div class="misol-item"><strong>9.</strong> $11^{11} + 12^{12} + 13^{13}$ sonining oxirgi raqamini toping.</div>
+        <div class="misol-item"><strong>10.</strong> $1 \cdot 2 \cdot 3 \cdot 4 \cdots 22 + 3 \cdot 7 \cdot 11 \cdot 19$ yig'indi qanday raqam bilan tugaydi?</div>
+        <div class="misol-item"><strong>11.</strong> $(2015^{2016} + 2016^{2017} \cdot 2017^{2015})^{2018}$ ifodaning oxirgi raqamini toping.</div>
+        <div class="misol-item"><strong>12.</strong> $43^{43} - 17^{17}$ ayirmani $10$ ga bo'lganda hosil bo'ladigan qoldiqni toping.</div>
+        <div class="misol-item"><strong>13.</strong> $23$ dan $92$ gacha natural sonlar ko'paytmasi nechta nol bilan tugaydi?</div>
+        <div class="misol-item"><strong>14.</strong> $35 \cdot 12 \cdot 375 \cdot 15 \cdot 8$ ko'paytma nechta nol bilan tugaydi?</div>
+        <div class="misol-item"><strong>15.</strong> $10! + 7!$ nechta nol bilan tugaydi?</div>
+    </div>
+    </div>
+
+    <!-- Mavzu oxiridagi QR-kod (misollar yechimi uchun) -->
+    <div class="qr-quti">
+      <img src="https://api.qrserver.com/v1/create-qr-code?size110x110&data=https://matematika-milliy-sertifikat.github.io/matematikadan-zamonaviy-kasbgacha/yechimlar/1-5-yechimlar.html" alt="Yechimlar QR">
+      <div>
+        <strong>📱 Misollarning tushuntirilgan yechimlari</strong>
+        <p>Qiyinlik tug'dirgan misollarning qadamma-qadam yechimini ko'rish uchun QR-kodni skanerlang.</p>
+      </div>
+    </div>
+  </div>
+
+    <div style="text-align: center; margin: 20px 0;">
+      <a href="1-6-mavzu.html" class="boshlash-tugma">Keyingi mavzu: 1.6-mavzu →</a>
+    </div>
+  </div>
+<div class="qr-bolim" style="text-align: center; margin-top: 30px; padding: 20px; border: 2px dashed #0056b3; border-radius: 10px; background-color: #f4f8fc;">
+    <h3>🏆 1-BO'LIM YAKUNIY TESTI</h3>
+    <p>Testni boshlash uchun QR-kodni skanerlang:</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code?size110x110&data=https://matematika-milliy-sertifikat.github.io/matematikadan-zamonaviy-kasbgacha/testlar/1-bolim-kirish.html" alt="1-bolim yakuniy test QR">
+         </div>
+         </body>
+</html>
