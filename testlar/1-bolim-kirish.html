@@ -51,8 +51,8 @@
 
         // 4-mavzu: EKUB va EKUK. Natural bo'luvchilar
         { savol: "18. $540$ va $216$ ning umumiy bo'luvchilari nechta?", variantlar: ["16", "12", "18", "14"], togriJavob: 1 },
-        { savol: "19. $28$ va $42$ sonlarining eng kichik umumiy karralisi bilan eng katta umumiy bo'luvchisining yig'indisini toping.", variantlar: ["98", "84", "112", "70"], togriJavob},
-       { savol: "20. $36$, $24$ va $48$ sonlari eng kichik umumiy karralisining eng katta umumiy bo'luvchisiga nisbatini toping.", variantlar: ["12", "24", "18", "6"], togriJavob: 0 },
+        { savol: "19. $28$ va $42$ sonlarining eng kichik umumiy karralisi bilan eng katta umumiy bo'luvchisining yig'indisini toping.", variantlar: ["98", "84", "112", "70"], togriJavob:0},
+        { savol: "20. $36$, $24$ va $48$ sonlari eng kichik umumiy karralisining eng katta umumiy bo'luvchisiga nisbatini toping.", variantlar: ["12", "24", "18", "6"], togriJavob: 0 },
         { savol: "21. $11^3 + 22^3 + 33^3$ sonining nechta natural bo'luvchisi mavjud?", variantlar: ["36", "24", "30", "48"], togriJavob: 0 },
         { savol: "22. Ikki natural o'zaro tub sonning yig'indisi $28$ ga teng. Bu sonlar EKUKining eng katta qiymati nechaga teng bo'la oladi?", variantlar: ["195", "187", "171", "192"], togriJavob: 0 },
         { savol: "23. $36000\\dots0$ sonining natural bo'luvchilari soni $405$ ta bo'lsa, berilgan son necha xonali?", variantlar: ["12", "10", "11", "13"], togriJavob: 0 },
@@ -111,3 +111,9 @@
         <button type="button" onclick="location.reload()">Qayta topshirish</button>
     `;
 }}
+if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise();
+    }
+</script>
+</body>
+</html>
