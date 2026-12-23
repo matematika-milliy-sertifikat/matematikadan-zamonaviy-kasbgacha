@@ -1,0 +1,62 @@
+                <!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-dars: Butun va kasr qismli sonlar</title>
+    <link rel="stylesheet" href="../uslub.css">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <button class="chop-etish-tugmasi" onclick="window.print()">🖨️ Kitobni PDF qilish</button>
+
+  <div class="kerakli-bilimlar">
+    <h3>Kerakli bilimlar</h3>
+    <p><strong>Sonning butun qismi ($[x]$)</strong> — $x$ haqiqiy sondan katta bo‘lmagan eng katta butun songa aytiladi. Ya’ni $[x] \le x < [x] + 1$ shart bajariladi (masalan, $[3{,}7] = 3$; $[-2{,}3] = -3$; $[5] = 5$).</p>
+    <p><strong>Sonning kasr qismi ($\{x\}$)</strong> — berilgan $x$ soni bilan uning butun qismi orasidagi ayirmaga aytiladi: $$\{x\} = x - [x]$$</p>
+    <ul>
+        <li><strong>Asosiy xossa:</strong> Har qanday $x$ haqiqiy son uchun $0 \le \{x\} < 1$ tengsizlik o‘rinli (kasr qism hech qachon manfiy bo‘lmaydi, masalan: $\{-2{,}3\} = -2{,}3 - (-3) = 0{,}7$).</li>
+        <li><strong>Asosiy ayniyat:</strong> Har qanday sonni o‘zining butun va kasr qismlari yig‘indisi ko‘rinishida yozish mumkin: $$x = [x] + \{x\}$$</li>
+        <li><strong>Butun son qo‘shish:</strong> Agar $n$ — butun son bo‘lsa, $[x + n] = [x] + n$ va $\{x + n\} = \{x\}$ bo‘ladi.</li>
+        <li><strong>Tenglamalarni yechish qoidasi:</strong> $[x] = a$ ($a \in \mathbb{Z}$) tenglamaning yechimi $a \le x < a + 1$ oraliqdan iborat bo‘ladi.</li>
+    </ul>
+</div>      
+     <div class="misollar-bolimi">
+    <h3>✍️ Mustaqil ishlash uchun misol va masalalar</h3>
+    <div class="misollar-ustunlari">
+    <div class="misol-item"><strong>1.</strong> Hisoblang: $1\frac{1}{2} \cdot 3\frac{4}{5} + 2\frac{3}{4} \cdot 3\frac{4}{5} - 3\frac{4}{5} \cdot 3\frac{5}{6} - 1\frac{1}{2}$</div>
+    <div class="misol-item"><strong>2.</strong> Hisoblang: $\left(2020\frac{7}{8} - 2019\frac{3}{8}\right) : \left(2019\frac{1}{3} - 2018\frac{5}{6}\right)$</div>
+    <div class="misol-item"><strong>3.</strong> Hisoblang: $\frac{\frac{1}{2} + \frac{2}{3} + \frac{3}{4}}{\frac{4}{3} + \frac{3}{4} + 1} : \left(1 - \frac{14}{37}\right)$</div>
+    <div class="misol-item"><strong>4.</strong> Ko‘paytmani hisoblang: $\left(1 + \frac{1}{3}\right)\left(1 + \frac{1}{4}\right)\left(1 + \frac{1}{5}\right) \dots \left(1 + \frac{1}{2n}\right)$</div>
+    <div class="misol-item"><strong>5.</strong> Hisoblang: $\left(1 + \frac{2}{3}\right)\left(1 + \frac{2}{4}\right)\left(1 + \frac{2}{5}\right) \dots \left(1 + \frac{2}{98}\right)$</div>
+    <div class="misol-item"><strong>6.</strong> Hisoblang: $\left(1 - \frac{1}{7}\right) \cdot \left(1 - \frac{1}{8}\right) \cdot \left(1 - \frac{1}{9}\right) \cdot \ldots \cdot \left(1 - \frac{1}{69}\right)$</div>
+    <div class="misol-item"><strong>7.</strong> Hisoblang: $52361 - \frac{96731}{96732}$</div>
+    <div class="misol-item"><strong>8.</strong> Hisoblang: $1 + \frac{3}{2 - \frac{4}{3 + \frac{8}{3}}}$</div>
+    <div class="misol-item"><strong>9.</strong> $n$ natural sonning qanday qiymatida $2 + \frac{1}{1 + \frac{2}{n}} = \frac{13}{5}$ tenglik o‘rinli bo‘ladi?</div>
+    <div class="misol-item"><strong>10.</strong> Hisoblang: $2\frac{2}{3} : 1\frac{1}{7} \cdot 3\frac{3}{7} \cdot \left(-\frac{1}{4}\right)$</div>
+    <div class="misol-item"><strong>11.</strong> Hisoblang: $\left(1997\frac{3}{5} - 1996\frac{1}{6}\right) \cdot 1\frac{1}{29}$</div>
+    <div class="misol-item"><strong>12.</strong> Hisoblang: $\left(2\frac{1}{2} - 1\frac{3}{8}\right) \cdot \left(3\frac{1}{2} - \frac{3}{6}\right) \cdot 1\frac{1}{3}$</div>  
+    </div>
+</div>
+    <div class="qr-quti">
+      <img src="https://api.qrserver.com/v1/create-qr-code?size110x110&data=https://matematika-milliy-sertifikat.github.io/matematikadan-zamonaviy-kasbgacha/yechimlar/2-3-yechimlar.html" alt="Yechimlar QR">
+      <div>
+        <strong>📱 Misollarning tushuntirilgan yechimlari</strong>
+        <p>Qiyinlik tug'dirgan misollarning qadamma-qadam yechimini ko'rish uchun QR-kodni skanerlang.</p>
+      </div>
+    </div>
+  </h3>
+  <div style="text-align: center; margin: 20px 0;">
+      <a href="2-4-mavzu.html" class="boshlash-tugma">Keyingi mavzu: 2.4-mavzu →</a>
+    </div>
+  </div>
+</body>
+</html>
