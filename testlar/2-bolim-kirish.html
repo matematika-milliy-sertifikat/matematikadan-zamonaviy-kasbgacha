@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2-bo'lim yakuniy testi</title>
+<link rel="stylesheet" href="../uslub.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['$', '$']] } };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="test-konteyner">
+<form id="testShakli">
+        <div id="savollarJoyi"></div>
+        <button type="button" class="tekshirish-tugma" onclick="testniTekshirish()">✅ Testni yakunlash va natijani ko'rish</button>
+    </form>
+
+    <div id="natijaQuti" class="natija-quti"></div>
+</div>
+
+<script>
+    const savollar = [
+        { savol: "1. Hisoblang: $-18 + 25 - (-13) - 30$", variantlar: ["$-10$", "$10$", "$-36$", "$0$"], togriJavob: 0 },
+    { savol: "2. Hisoblang: $(-4) \\cdot (-5) - (-36) : 6$", variantlar: ["$14$", "$26$", "$-26$", "$-14$"], togriJavob: 1 },
+    { savol: "3. $-6$ va $4$ sonlari orasida nechta butun son joylashgan?", variantlar: ["$8$", "$9$", "$10$", "$11$"], togriJavob: 1 },
+    { savol: "4. Server xonasidagi harorat $-4^{\\circ}\\text{C}$ edi. Sovutish tizimi oʻchirilgach, harorat $11^{\\circ}\\text{C}$ ga koʻtarildi. Yangi harorat necha gradus boʻldi?", variantlar: ["$7^{\\circ}\\text{C}$", "$15^{\\circ}\\text{C}$", "$-15^{\\circ}\\text{C}$", "$6^{\\circ}\\text{C}$"], togriJavob: 0 },
+    { savol: "5. Hisoblang: $\\frac{3}{4} + \\frac{5}{6} - \\frac{1}{2}$", variantlar: ["$1\\frac{1}{12}$", "$\\frac{11}{12}$", "$1\\frac{1}{6}$", "$\\frac{7}{12}$"], togriJavob: 0 },
+    { savol: "6. Koʻpaytmani hisoblang: $2\\frac{2}{5} \\cdot 1\\frac{7}{8}$", variantlar: ["$3\\frac{1}{2}$", "$4\\frac{1}{2}$", "$4\\frac{1}{4}$", "$5$"], togriJavob: 1 },
+    { savol: "7. Boʻlishni bajaring: $3\\frac{3}{7} : 1\\frac{5}{7}$", variantlar: ["$2$", "$2\\frac{1}{2}$", "$1\\frac{1}{2}$", "$3$"], togriJavob: 0 },
+    { savol: "8. Hisoblang: $\\left(2\\frac{1}{3} - 1\\frac{1}{2}\\right) \\cdot 6$", variantlar: ["$4$", "$5$", "$6$", "$4,5$"], togriJavob: 1 },
+    { savol: "9. $[4,8] + \\{4,8\\}$ ifodaning qiymatini toping.", variantlar: ["$4$", "$0,8$", "$4,8$", "$5,8$"], togriJavob: 2 },
+    { savol: "10. $[-3,2]$ sonning butun qismini toping.", variantlar: ["$-3$", "$-4$", "$0,2$", "$0,8$"], togriJavob: 1 },
+    { savol: "11. $\\{-2,7\\}$ sonning kasr qismini toping.", variantlar: ["$-0,7$", "$0,7$", "$0,3$", "$-0,3$"], togriJavob: 2 },
+    { savol: "12. Hisoblang: $[\\sqrt{10}] + \\{5,4\\}$", variantlar: ["$3,4$", "$4,4$", "$3,6$", "$2,4$"], togriJavob: 0 },
+    { savol: "13. Hisoblang: $(4,5 - 1,75) : 0,25$", variantlar: ["$11$", "$1,1$", "$12$", "$10,5$"], togriJavob: 0 },
+    { savol: "14. Koʻpaytmani hisoblang: $0,25 \\cdot 3,7 \\cdot 4$", variantlar: ["$37$", "$3,7$", "$0,37$", "$7,4$"], togriJavob: 1 },
+    { savol: "15. $\\frac{0,48 \\cdot 1,5}{0,12}$ ifodaning qiymatini toping.", variantlar: ["$0,6$", "$6$", "$60$", "$4$"], togriJavob: 1 },
+    { savol: "16. Dastur kodi $0,025$ soniyada bajariladi. Xuddi shu kod $400$ marta ishga tushirilsa, jami necha soniya vaqt ketadi?", variantlar: ["$1$ soniya", "$10$ soniya", "$100$ soniya", "$4$ soniya"], togriJavob: 1 },
+    { savol: "17. $0,(36)$ cheksiz davriy oʻnli kasrni qisqarmas oddiy kasrga aylantiring.", variantlar: ["$\\frac{36}{100}$", "$\\frac{4}{11}$", "$\\frac{9}{25}$", "$\\frac{12}{33}$"], togriJavob: 1 },
+    { savol: "18. $0,2(6)$ aralash davriy oʻnli kasrni oddiy kasrga aylantiring.", variantlar: ["$\\frac{4}{15}$", "$\\frac{26}{99}$", "$\\frac{13}{45}$", "$\\frac{8}{30}$"], togriJavob: 0 },
+    { savol: "19. Hisoblang: $0,(4) + 0,(5)$", variantlar: ["$0,9$", "$1$", "$\\frac{9}{10}$", "$0,(45)$"], togriJavob: 1 },
+    { savol: "20. $1,3(18)$ cheksiz davriy oʻnli kasrning verguldan keyingi $100$-xonadagi raqamini toping.", variantlar: ["$3$", "$1$", "$8$", "$0$"], togriJavob: 1 },
+    { savol: "21. $\\frac{x}{18} = \\frac{5}{6}$ proporsiyadan $x$ ni toping.", variantlar: ["$12$", "$15$", "$21,6$", "$14$"], togriJavob: 1 },
+    { savol: "22. Kompyuter ekranining tomonlari nisbati $16 : 9$ ga teng. Eni $32\\text{ sm}$ boʻlsa, boʻyini toping.", variantlar: ["$18\\text{ sm}$", "$24\\text{ sm}$", "$20\\text{ sm}$", "$16\\text{ sm}$"], togriJavob: 0 },
+    { savol: "23. $30\\%$ i $45$ ga teng boʻlgan sonni toping.", variantlar: ["$13,5$", "$135$", "$150$", "$120$"], togriJavob: 2 },
+    { savol: "24. Narxi $200\\,000$ soʻm boʻlgan mahsulot avval $10\\%$ ga oshirildi, keyin yangi narx $10\\%$ ga kamaytirildi. Oxirgi narx necha soʻm?", variantlar: ["$200\\,000$ soʻm", "$198\\,000$ soʻm", "$196\\,000$ soʻm", "$199\\,000$ soʻm"], togriJavob: 1 },
+    { savol: "25. Sunʼiy intellekt modeli $250$ ta rasmdan $215$ tasini toʻgʻri tanidi. Modelning aniqlik (accuracy) foizini toping.", variantlar: ["$84\\%$", "$86\\%$", "$88\\%$", "$85\\%$"], togriJavob: 1 },
+    { savol: "26. Quyidagi sonlardan qaysi biri irratsional son?", variantlar: ["$\\sqrt{25}$", "$0,(7)$", "$\\sqrt{7}$", "$-3,5$"], togriJavob: 2 },
+    { savol: "27. $\\sqrt{19}$ soni qaysi ikkita ketma-ket butun son orasida joylashgan?", variantlar: ["$3$ va $4$", "$4$ va $5$", "$5$ va $6$", "$2$ va $3$"], togriJavob: 1 },
+    { savol: "28. Modulni oching: $|\\sqrt{5} - 3|$", variantlar: ["$\\sqrt{5} - 3$", "$3 - \\sqrt{5}$", "$\\sqrt{5} + 3$", "$-3 - \\sqrt{5}$"], togriJavob: 1 },
+    { savol: "29. Hisoblang: $|\\sqrt{3} - 1| + |\\sqrt{3} - 2|$", variantlar: ["$1$", "$2\\sqrt{3} - 3$", "$3 - 2\\sqrt{3}$", "$3$"], togriJavob: 0 },
+    { savol: "30. Agar $x < 0$ boʻlsa, $|-x| - |5x| + 3x$ ifodani soddalashtiring.", variantlar: ["$-x$", "$7x$", "$-3x$", "$9x$"], togriJavob: 1 }
+];
+    const savollarJoyi = document.getElementById("savollarJoyi");
+
+    savollar.forEach((malumot, indeks) => {
+        let sahifaKodi = `<div class="test-savol">
+            <p>${malumot.savol}</p>
+            <div class="variantlar">`;
+        malumot.variantlar.forEach((variantMatni, variantIndeksi) => {
+            sahifaKodi += `<label>
+                <input type="radio" name="savol${indeks}" value="${variantIndeksi}"> ${variantMatni}
+            </label>`;
+        });
+        sahifaKodi += `</div></div>`;
+        savollarJoyi.innerHTML += sahifaKodi;
+    });
+
+    function testniTekshirish() {
+        let ball = 0;
+        savollar.forEach((malumot, indeks) => {
+            const tanlangan = document.querySelector(`input[name="savol${indeks}"]:checked`);
+            if (tanlangan && parseInt(tanlangan.value) === malumot.togriJavob) {
+                ball++;
+            }
+        });
+
+        const natijaQuti = document.getElementById("natijaQuti");
+        natijaQuti.style.display = "block";
+
+        if (ball >= 25) {
+            natijaQuti.className = "natija-quti muvaffaqiyat";
+            natijaQuti.innerHTML = 
+                `<h3>🎉 Tabriklaymiz, keyingi bo'limga muvaffaqiyatli o'tdingiz!</h3>
+                <p>To'plagan balingiz: <strong>${ball} / 30</strong></p>
+                <br>
+                <a href="../mavzular/3-bolim-kirish.html" class="boshlash-tugma">Keyingi bo'limga o'tish ➡️</a>`
+            ;
+            } else {
+    natijaQuti.className = "natija-quti qayta-tayyorlov";
+    natijaQuti.innerHTML = `
+        <h3>⚠️ Keyingi bo'limga o'tish uchun qayta tayyorlovga qoldingiz!</h3>
+        <p>To'plagan ballingiz: <strong>${ball} / 30</strong> (o'tish bali: kamida <strong>25 ball</strong>).</p>
+        <br>
+        <button type="button" onclick="location.reload()">Qayta topshirish</button>
+    `;
+}}
+if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise();
+    }
+</script>
+</body>
+</html>
